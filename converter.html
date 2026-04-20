@@ -1,0 +1,61 @@
+﻿<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TXT/MD zu JSON - Wandler</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <section id="converter" class="converter">
+      <div class="converterTop">
+        <div>
+          <h2 id="converterTitle">JSON-Wandler</h2>
+          <p id="activeProvider" class="muted">Provider: keiner</p>
+        </div>
+        <div class="converterActionsTop">
+          <div class="langSwitch inline" aria-label="Language switch">
+            <button id="langDeConv" class="langBtn active" type="button">DE</button>
+            <button id="langEnConv" class="langBtn" type="button">EN</button>
+          </div>
+          <button id="backSplash" class="btnGhost" type="button">Zur Splash-Seite</button>
+        </div>
+      </div>
+
+      <label class="drop" for="files">
+        <strong id="dropTitle">Dateien auswählen</strong>
+        <span id="dropHint">Nur .txt, .md, .mds</span>
+        <input id="files" type="file" accept=".txt,.md,.mds,text/plain,text/markdown" multiple />
+      </label>
+
+      <section class="textEntry">
+        <h3 id="textInputTitle">Text einfügen</h3>
+        <label id="textInputLabel" for="promptText">Prompt als Text</label>
+        <textarea id="promptText" rows="6" placeholder="Füge hier deinen Prompt ein..."></textarea>
+        <button id="addPrompt" class="btnPrimary" type="button">Text hinzufügen</button>
+      </section>
+
+      <div class="actions">
+        <button id="downloadCombined" class="btnPrimary" disabled>Speichern (JSON)</button>
+        <button id="downloadSingle" class="btnPrimary" disabled>Einzelne JSON-Dateien</button>
+        <button id="clear" class="btnGhost" disabled>Leeren</button>
+      </div>
+
+      <p id="msg" class="msg"></p>
+
+      <section>
+        <h3 id="loadedTitle">Geladene Prompts</h3>
+        <div id="list" class="list"><p class="empty">Noch keine Dateien geladen.</p></div>
+      </section>
+
+      <section>
+        <h3 id="previewTitle">JSON Vorschau</h3>
+        <pre id="preview">{ "prompts": [] }</pre>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
