@@ -1,0 +1,93 @@
+﻿<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TXT/MD zu JSON</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <section id="splash" class="splash">
+      <div class="brandMark">Dr.DirKInstitute</div>
+      <div class="splashInner">
+        <div class="copy">
+          <p class="kicker">K&N Prompt Tools</p>
+          <p class="meta">Dr.DirKInstitute ist Teil der K&N EDV Konzepte GmbH.</p>
+          <h1>Prompts sicher wandeln.<br />TXT, MD und MDS<br />zu sauberem JSON.</h1>
+          <p class="lead">Lade deine Prompt-Dateien hoch, prüfe die Struktur in der Vorschau und speichere alles als einzelne oder kombinierte JSON-Dateien.</p>
+
+          <article class="apiPanel">
+            <h2>API Option</h2>
+            <p class="hint">Optional: OpenAI oder Anthropic hinterlegen. Der Key bleibt lokal im Browser gespeichert und wird nicht exportiert.</p>
+
+            <div class="apiGrid">
+              <div>
+                <label for="provider">Provider</label>
+                <select id="provider">
+                  <option value="">Kein Provider</option>
+                  <option value="openai">OpenAI</option>
+                  <option value="anthropic">Anthropic</option>
+                </select>
+              </div>
+              <div>
+                <label for="apiKey">API Key</label>
+                <input id="apiKey" type="password" placeholder="z.B. sk-... oder sk-ant-..." />
+              </div>
+            </div>
+
+            <div class="row">
+              <button id="saveApi" class="btnPrimary" type="button">API speichern</button>
+              <button id="clearApi" class="btnGhost" type="button">API löschen</button>
+              <button id="startApp" class="btnPrimary" type="button">Zum JSON-Wandler</button>
+            </div>
+
+            <p id="apiStatus" class="msg"></p>
+          </article>
+        </div>
+
+        <div class="heroCard">
+          <img src="assets/portrait.jpg" alt="Dr. Dirk" class="heroImage" />
+        </div>
+      </div>
+    </section>
+
+    <section id="converter" class="converter hidden">
+      <div class="converterTop">
+        <div>
+          <h2>JSON-Wandler</h2>
+          <p id="activeProvider" class="muted">Provider: keiner</p>
+        </div>
+        <button id="backSplash" class="btnGhost" type="button">Zur Splash-Seite</button>
+      </div>
+
+      <label class="drop" for="files">
+        <strong>Dateien auswählen</strong>
+        <span>Nur .txt, .md, .mds</span>
+        <input id="files" type="file" accept=".txt,.md,.mds,text/plain,text/markdown" multiple />
+      </label>
+
+      <div class="actions">
+        <button id="downloadCombined" class="btnPrimary" disabled>Speichern (JSON)</button>
+        <button id="downloadSingle" class="btnPrimary" disabled>Einzelne JSON-Dateien</button>
+        <button id="clear" class="btnGhost" disabled>Leeren</button>
+      </div>
+
+      <p id="msg" class="msg"></p>
+
+      <section>
+        <h3>Geladene Prompts</h3>
+        <div id="list" class="list"><p class="empty">Noch keine Dateien geladen.</p></div>
+      </section>
+
+      <section>
+        <h3>JSON Vorschau</h3>
+        <pre id="preview">{ "prompts": [] }</pre>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
